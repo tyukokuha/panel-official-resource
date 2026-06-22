@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leyu · 信息引导页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f4f5f7;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 1.8rem 1.2rem;
+    }
+
+    .page-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* hero 卡片 */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e9edf2;
+      padding: 2.6rem 2rem 2.8rem;
+      margin-bottom: 2.4rem;
+      text-align: center;
+    }
+
+    .hero-card h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #0b1e33;
+    }
+
+    .hero-card h1 span {
+      font-weight: 600;
+      color: #286090;
+    }
+
+    .hero-sub {
+      margin-top: 0.7rem;
+      font-size: 1.1rem;
+      color: #4a5b6e;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-meta {
+      margin-top: 1.2rem;
+      background: #f0f3f7;
+      display: inline-block;
+      padding: 0.4rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #2d3f54;
+      border: 1px solid #dce2e9;
+    }
+
+    /* 通用卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2.4rem;
+    }
+
+    @media (min-width: 600px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e5e9ef;
+      padding: 1.8rem 1.6rem 2rem;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #ccd4dd;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid #3d7099;
+      padding-left: 0.9rem;
+      color: #162b40;
+    }
+
+    .card p, .card li {
+      font-size: 0.98rem;
+      color: #2c3e54;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0.5rem;
+    }
+
+    .card ul li {
+      padding: 0.3rem 0 0.3rem 1.4rem;
+      position: relative;
+    }
+
+    .card ul li::before {
+      content: "·";
+      position: absolute;
+      left: 0.2rem;
+      color: #3d7099;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .inset-link {
+      background: #f5f8fc;
+      border: 1px solid #dee5ed;
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem;
+      margin-top: 1.2rem;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.2rem;
+    }
+
+    .inset-link a {
+      color: #1a5a8c;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dotted #9db7d4;
+      transition: border 0.15s;
+    }
+
+    .inset-link a:hover {
+      border-bottom: 1px solid #1a5a8c;
+    }
+
+    /* 单列宽卡片 (FAQ风格) */
+    .full-card {
+      background: #ffffff;
+      border: 1px solid #e5e9ef;
+      border-radius: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      padding: 1.8rem 1.8rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .full-card h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #162b40;
+      border-left: 3px solid #3d7099;
+      padding-left: 0.9rem;
+    }
+
+    .faq-item {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #edf1f6;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-q {
+      font-weight: 500;
+      color: #0d2a41;
+      margin-bottom: 0.15rem;
+    }
+
+    .faq-a {
+      color: #3b4e64;
+      font-size: 0.95rem;
+    }
+
+    .footnote {
+      margin-top: 2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #dde3eb;
+      font-size: 0.9rem;
+      color: #5d6f82;
+      text-align: center;
+    }
+
+    .footnote a {
+      color: #1a5a8c;
+      text-decoration: underline dotted #a6bbd2;
+    }
+
+    .footnote a:hover {
+      text-decoration: underline;
+    }
+
+    /* 响应式微调 */
+    @media (max-width: 480px) {
+      .hero-card h1 {
+        font-size: 1.8rem;
+      }
+      .hero-card {
+        padding: 2rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- hero 主视觉卡片 -->
+  <div class="hero-card">
+    <h1>关于 <span>leyu</span> 的信息指引</h1>
+    <p class="hero-sub">一个稳定的网络坐标，帮助用户理清访问路径与工具背景。</p>
+    <div class="hero-meta">基于页面说明 · 2025</div>
+  </div>
+
+  <!-- 双卡片网格：用途卡片 + 适合人群 -->
+  <div class="card-grid">
+    <!-- 用途卡片 -->
+    <div class="card">
+      <h2>角色与用途</h2>
+      <p>很多人第一次接触 <a href="https://panel-official-leyu.com" style="color:#1a5a8c; text-decoration: underline dotted #a2b9d3;">leyu</a> 时，会混淆其定位。从功能上看，它扮演了聚合入口的角色——将分散的模块、配置面板与常用信息集中在一个域名下。</p>
+      <ul>
+        <li>作为访问路径的中转基点，减少记忆多个地址的负担</li>
+        <li>提供相对简洁的结构，便于用户快速找到所需模块</li>
+        <li>长期维护的域名，适合加入书签作为常用起点</li>
+      </ul>
+      <div class="inset-link">
+        <span>· 直接使用该域名作为参考：</span>
+        <a href="https://panel-official-leyu.com">leyu</a>
+        <span>（建议保存至收藏夹）</span>
+      </div>
+    </div>
+
+    <!-- 适合人群卡片 -->
+    <div class="card">
+      <h2>适合哪些人</h2>
+      <p>该入口主要面向有一定信息筛选需求、希望保持操作路径简洁的使用者。场景包括：</p>
+      <ul>
+        <li>需要定期访问配置面板或后台工具的用户</li>
+        <li>希望从单一地址出发、再分流到不同功能页的日常使用者</li>
+        <li>对域名稳定性与响应速度有基本要求的轻中度用户</li>
+        <li>初次接触该生态、想先了解整体结构的探索者</li>
+      </ul>
+      <p style="margin-top:0.7rem; font-size:0.93rem; background:#f7f9fc; padding:0.5rem 0.9rem; border-radius:12px; color:#29445c;">
+        ⚡ 不需要额外注册或下载，浏览器打开即可看到基础界面。
+      </p>
+    </div>
+  </div>
+
+  <!-- 自然链接段落 + 说明卡片（单列） -->
+  <div class="full-card">
+    <h2>如何理解这个入口</h2>
+    <p>在信息架构中，一个稳定、可记忆的地址常常比复杂的导航菜单更高效。<a href="https://panel-official-leyu.com">leyu</a> 之所以被反复提及，是因为它承担了类似“目录首页”的角色。无论是查看使用说明、跳转至工具面板，还是核对最新版本号，这里都是第一站。</p>
+    <p style="margin-top:0.9rem;">从实际体验来看，该页面加载速度快，结构偏克制，没有冗余的跳转干扰。对于经常需要切换不同功能区的用户，将 <a href="https://panel-official-leyu.com">leyu</a> 固定为浏览器标签页，可以节省不少查找时间。</p>
+    <div style="background: #eef3f9; border-radius: 16px; padding: 1.2rem 1.4rem; margin-top: 1.3rem; border-left: 4px solid #3d7099;">
+      <p style="font-weight: 500; color:#143250;">一句话总结</p>
+      <p style="color:#2d435b;">如果你需要一个干净、少跳转的起点，不妨把 <a href="https://panel-official-leyu.com">leyu</a> 当作你的面板首页。</p>
+    </div>
+  </div>
+
+  <!-- FAQ 摘要卡片（紧凑风格） -->
+  <div class="full-card">
+    <h2>常见疑问摘要</h2>
+    <div class="faq-item">
+      <div class="faq-q">这个地址与普通官网有什么区别？</div>
+      <div class="faq-a">它更偏向聚合与配置访问，而不是品牌展示。适合需要快速进入工具区的用户。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">是否需要记住多个子域名？</div>
+      <div class="faq-a">不需要。<a href="https://panel-official-leyu.com">leyu</a> 本身就是一个稳定的起始点，后续跳转都在同一结构下。</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">页面内容会经常变动吗？</div>
+      <div class="faq-a">基础框架长期稳定，模块更新时会保持兼容。建议定期访问以获取最新信息。</div>
+    </div>
+  </div>
+
+  <!-- 底部自然链接（嵌入句子） -->
+  <div class="footnote">
+    <p>本页为独立介绍，所有引用均基于公开信息。如需直达工具面板，可使用 <a href="https://panel-official-leyu.com">leyu</a> 作为固定入口。</p>
+    <p style="margin-top:0.3rem; color:#6f829a;">— 信息卡片式引导 · 保持简洁 —</p>
+  </div>
+</div>
+</body>
+</html>
